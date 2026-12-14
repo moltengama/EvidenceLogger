@@ -37,7 +37,10 @@ src/evidencelogger/
 tests/               pytest; fixtures reales en tests/fixtures/
 ```
 
-## Raíz de datos (`EVLOG_ROOT`, por defecto `%USERPROFILE%\EvidenceLogger`)
+## Linux nativo (Kali/Parrot/Pwnbox)
+`os.name != "nt"` ⇒ `install` solo toca `~/.bashrc` (se crea si falta) y `~/.zshrc` (si existe) con `LocalFS` (`profiles.local_sh_targets`); no hay PowerShell, WSL ni `.vbs` (uninstall borra un `.vbs` de versiones anteriores si existe). Raíz por defecto: `$XDG_DATA_HOME/evidencelogger` o `~/.local/share/evidencelogger` (no `~/EvidenceLogger`, que choca con el clon del repo). El daemon lo arrancan los hooks (`__evlog_spawn_daemon`: si `EVLOG_ROOT` no está en `/mnt/*` o no hay `powershell.exe`, ejecuta la línea de `state/daemon_cmd` con `nohup setsid sh -c`). `evlog open` imprime siempre la URL con token fuera de Windows (`webbrowser.open` miente en Linux).
+
+## Raíz de datos (`EVLOG_ROOT`, por defecto `%USERPROFILE%\EvidenceLogger` en Windows)
 
 Ver docstring de `config.py`. Desde WSL la misma raíz se ve como `/mnt/c/Users/<user>/EvidenceLogger`; el bloque instalado en `.bashrc` exporta `EVLOG_ROOT` con esa ruta.
 

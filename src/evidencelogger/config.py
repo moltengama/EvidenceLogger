@@ -57,7 +57,11 @@ def root() -> Path:
     env = os.environ.get("EVLOG_ROOT")
     if env:
         return Path(env)
-    return Path(os.environ.get("USERPROFILE") or Path.home()) / "EvidenceLogger"
+    if os.name == "nt":
+        return Path(os.environ.get("USERPROFILE") or Path.home()) / "EvidenceLogger"
+    # Linux/macOS: fuera de $HOME/EvidenceLogger, que suele ser donde se clona el repo.
+    xdg = os.environ.get("XDG_DATA_HOME") or str(Path.home() / ".local" / "share")
+    return Path(xdg) / "evidencelogger"
 
 
 def state_dir() -> Path:

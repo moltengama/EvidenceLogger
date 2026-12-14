@@ -1,3 +1,5 @@
+import os
+import pytest
 from pathlib import Path
 
 from evlog_testutil import evroot  # noqa: F401
@@ -76,7 +78,7 @@ def test_install_uninstall_roundtrip(evroot, tmp_path):
     (hooks_src / "evlog.zsh").write_bytes(b"echo z\r\n")
     sdir = tmp_path / "Startup"
     kw = dict(ps_paths={"powershell": str(ps51), "pwsh": str(ps7)}, distros=["Ubuntu", "Debian"],
-              startup_dir=sdir, fs_factory=FakeWslFS, hooks_src=hooks_src)
+              startup_dir=sdir, fs_factory=FakeWslFS, hooks_src=hooks_src, native=False)
 
     dry = run_install(dry_run=True, **kw)
     assert not (sdir / startup.VBS_NAME).exists() and not has_block(ps51.read_text(encoding="utf-8-sig"))
@@ -131,3 +133,40 @@ def test_startup_paths(tmp_path, monkeypatch):
     line = startup.daemon_cmd_line(str(tmp_path / "python.exe"))
     assert line.endswith("-m evidencelogger daemon run")
     assert END in render_ps_block(Path("C:/x"))
+
+
+def test_install_native_linux(tmp_path, monkeypatch):
+    evroot = tmp_path / "data"
+    monkeypatch.setenv("EVLOG_ROOT", str(evroot))
+    home = tmp_path / "home"
+    home.mkdir()
+    (home / ".bashrc").write_text("alias ll='ls -l'\n", encoding="utf-8")
+    hooks_src = tmp_path / "pkg_hooks"
+    hooks_src.mkdir()
+    (hooks_src / "evlog.bash").write_bytes(b"echo a\n")
+    sdir = tmp_path / "AppData" / "Startup"
+    kw = dict(native=True, home=home, startup_dir=sdir, hooks_src=hooks_src)
+
+    rep = dict(run_install(**kw))
+    assert rep[f"local:{home / '.bashrc'}"] == "added"
+    assert rep[f"local:{home / '.zshrc'}"].startswith("skip")
+    assert not any("powershell" in k or k.startswith("wsl:") for k in rep)
+    assert not sdir.exists()  # sin .vbs fuera de Windows
+    bashrc = (home / ".bashrc").read_text(encoding="utf-8")
+    assert f"export EVLOG_ROOT='{evroot}'" in bashrc and "evlog.bash" in bashrc
+
+    # Un .vbs de una versión anterior se limpia en uninstall.
+    sdir.mkdir(parents=True)
+    (sdir / startup.VBS_NAME).write_text("x", encoding="utf-16")
+    un = dict(run_uninstall(**kw))
+    assert un[f"local:{home / '.bashrc'}"] == "removed"
+    assert (home / ".bashrc").read_text(encoding="utf-8") == "alias ll='ls -l'\n"
+    assert not (sdir / startup.VBS_NAME).exists()
+
+
+@pytest.mark.skipif(os.name == "nt", reason="ruta por defecto de Linux/macOS")
+def test_default_root_linux_not_home_evidencelogger(monkeypatch, tmp_path):
+    from evidencelogger import config
+    monkeypatch.delenv("EVLOG_ROOT", raising=False)
+    monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path / "xdg"))
+    assert config.root() == tmp_path / "xdg" / "evidencelogger"

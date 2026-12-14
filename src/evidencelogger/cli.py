@@ -187,8 +187,9 @@ def cmd_install(args) -> int:
     print(f"Instalando EvidenceLogger (raíz {config.root()})" + (" [dry-run]" if args.dry_run else ""))
     _print_report(run_install(dry_run=args.dry_run, wsl=not args.no_wsl, with_startup=not args.no_startup))
     if not args.dry_run:
-        print("Abre una ventana nueva para empezar a grabar. Arranca el daemon con `evlog daemon start` "
-              "(o se iniciará solo al iniciar sesión).")
+        cuando = "al iniciar sesión en Windows" if os.name == "nt" else "al abrir una terminal nueva"
+        print("Abre una terminal NUEVA para empezar a grabar (la actual no se graba). "
+              f"El daemon se inicia solo {cuando}, o con `evlog daemon start`.")
     return 0
 
 
@@ -206,8 +207,18 @@ def cmd_open(args) -> int:
     if not daemon_running() and daemon_start() != 0:
         return 1
     url = f"http://127.0.0.1:{port()}/?token={token()}"
-    webbrowser.open(url)
-    print(f"Dashboard: http://127.0.0.1:{port()}/")
+    try:
+        opened = webbrowser.open(url)
+    except Exception:  # noqa: BLE001
+        opened = False
+    if opened and os.name == "nt":
+        print(f"Dashboard: http://127.0.0.1:{port()}/")
+    else:
+        # En Linux webbrowser.open() puede devolver True aunque falle (gio/xdg-open), y en SSH no hay
+        # navegador: se muestra siempre la URL con token. En las evidencias queda redactado (`token=`).
+        print("Abre esta URL en el navegador (por SSH: ssh -L "
+              f"{port()}:127.0.0.1:{port()} <host>):")
+        print(f"  {url}")
     return 0
 
 

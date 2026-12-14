@@ -12,10 +12,20 @@ Tras instalarlo una vez, **cada ventana nueva** de PowerShell (Windows) o bash (
 - **Local y offline:** solo escucha en `127.0.0.1`, API con token, sin dependencias externas en el navegador.
 
 ## Requisitos
-- Windows 10/11 con Python 3.10+.
-- Opcional: WSL2 con bash ≥ 5.0 y `script` (util-linux).
+- Windows 10/11 con Python 3.10+ (opcional: WSL2 con bash ≥ 5.0 y `script` de util-linux), **o**
+- Linux nativo (Kali, Parrot, Pwnbox de HTB, Ubuntu…) con Python 3.10+, bash ≥ 5.0 (o zsh) y `script`.
 
-## Instalación
+## Instalación en Linux (Kali / Parrot / Pwnbox)
+```bash
+git clone https://github.com/moltengama/EvidenceLogger.git
+cd EvidenceLogger
+python3 -m venv .venv
+.venv/bin/pip install -e .
+.venv/bin/evlog install     # añade el hook a ~/.bashrc (y ~/.zshrc si existe)
+```
+Después **abre una terminal nueva** (la actual no se graba): verás `[REC]` en el prompt y el daemon se arranca solo. `.venv/bin/evlog open` muestra la URL del dashboard con su token. Los datos se guardan en `~/.local/share/evidencelogger` (o `$EVLOG_ROOT`).
+
+## Instalación en Windows
 ```powershell
 git clone https://github.com/moltengama/EvidenceLogger.git
 cd EvidenceLogger

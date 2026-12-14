@@ -232,6 +232,16 @@ def wsl_targets(root: Path, distros: list[str] | None = None, fs_factory=WslFS) 
     return out
 
 
+def local_sh_targets(root: Path, home: Path | None = None) -> list[Target]:
+    """Linux/macOS nativo: ~/.bashrc (se crea si falta) y ~/.zshrc (solo si existe)."""
+    home = Path(home or Path.home())
+    fs = LocalFS()
+    return [
+        Target("bash", str(home / ".bashrc"), fs, render_sh_block(str(root), "bash"), create=True),
+        Target("zsh", str(home / ".zshrc"), fs, render_sh_block(str(root), "zsh"), create=False),
+    ]
+
+
 # ------------------------------------------------------------------ hooks
 def copy_hooks(dest: Path, src: Path = PKG_HOOKS, dry_run: bool = False) -> list[str]:
     copied = []

@@ -134,6 +134,17 @@ __evlog_start() {
 __evlog_spawn_daemon() {
     [[ -n ${EVLOG_NO_DAEMON:-} ]] && return 0
     [[ -r $EVLOG_ROOT/state/daemon_cmd ]] || return 0
+    # Linux/macOS nativo: el daemon corre aquí mismo; daemon_cmd es una línea de sh ("exe" args...).
+    if [[ $EVLOG_ROOT != /mnt/* ]] || ! command -v powershell.exe >/dev/null 2>&1; then
+        local pid=""
+        [[ -r $EVLOG_ROOT/state/daemon.pid ]] && read -r pid < "$EVLOG_ROOT/state/daemon.pid" 2>/dev/null
+        if [[ -n $pid ]] && kill -0 "$pid" 2>/dev/null; then return 0; fi
+        local line=""
+        while IFS= read -r line || [[ -n $line ]]; do [[ -n ${line//[[:space:]]/} ]] && break; done < "$EVLOG_ROOT/state/daemon_cmd"
+        [[ -n $line ]] || return 0
+        ( cd / && EVLOG_ROOT=$EVLOG_ROOT nohup setsid sh -c "exec $line" </dev/null >/dev/null 2>&1 & ) 2>/dev/null
+        return 0
+    fi
     command -v powershell.exe >/dev/null 2>&1 || return 0
     command -v wslpath >/dev/null 2>&1 || return 0
     local wroot; wroot=$(wslpath -w "$EVLOG_ROOT" 2>/dev/null) || return 0
