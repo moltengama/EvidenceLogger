@@ -1,0 +1,30 @@
+#1795936070
+echo hola; ls /; false; printf '\e[31mrojo\e[0m\n'
+#1795936072
+ls /noexiste
+#1795936073
+evmark prueba de marca -f "SQLi login"
+#1795936074
+echo "comillas \"x\" y barra \ fin"
+#1795936074
+sleep 1.2
+#1795936076
+for i in 1 2; do echo linea $i; done
+#1795936078
+evpause
+#1795936078
+echo secreto
+#1795936079
+evresume
+#1795936080
+printf 'abc\rXY\n'
+#1795936081
+(exit 7)
+#1795936083
+cd /tmp
+#1795936084
+printf 'a\tb\n'; echo marcame; evmark dentro de linea
+#1795936085
+evstatus
+#1795936087
+exit

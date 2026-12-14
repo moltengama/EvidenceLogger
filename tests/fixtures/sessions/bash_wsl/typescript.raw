@@ -1,0 +1,59 @@
+Script started on 2026-11-29 02:07:48-05:00 [COMMAND="exec /usr/bin/bash -i" TERM="xterm-256color" TTY="/dev/pts/3" COLUMNS="-1" LINES="-1"]
+To run a command as administrator (user "root"), use "sudo <command>".
+See "man sudo_root" for details.
+
+]133;A[?2004h[2;31m[REC][0m @h:w$ echo hola; ls /; false; printf '\e[31mrojo\e[0m\n'
+[?2004l]6973;evlog;S;1]133;Chola
+Docker		   init		      mnt		  snap	     wslPDMnLK
+bin		   lib		      opt		  srv	     wslbalOMK
+bin.usr-is-merged  lib.usr-is-merged  proc		  sys	     wsldfJlMK
+boot		   lib32	      root		  tmp	     wslkHOcKK
+dev		   lib64	      run		  usr
+etc		   lost+found	      sbin		  var
+home		   media	      sbin.usr-is-merged  wslOOAkNI
+[31mrojo[0m
+]6973;evlog;E;1;0]133;D;0]133;A[?2004h[2;31m[REC][0m @h:w$ 
+[?2004l]133;A[?2004h[2;31m[REC][0m @h:w$ ls /noexiste
+[?2004l]6973;evlog;S;2]133;Cls: cannot access '/noexiste': No such file or directory
+]6973;evlog;E;2;2]133;D;2]133;A[?2004h[2;31m[REC][0m @h:w$ evmark prueba de marca -f "SQLi login"
+[?2004l]6973;evlog;S;3]133;C[evlog] marcado comando #2
+]133;A[?2004h[2;31m[REC][0m @h:w$ echo "comillas \"x\" y barra \ fin"
+[?2004l]6973;evlog;S;3]133;Ccomillas "x" y barra \ fin
+]6973;evlog;E;3;0]133;D;0]133;A[?2004h[2;31m[REC][0m @h:w$ sleep 1.2
+[?2004l]6973;evlog;S;4]133;Cfor i in 1 2; do
+]6973;evlog;E;4;0]133;D;0]133;A[?2004h[2;31m[REC][0m @h:w$ for i in 1 2; do
+[?2004l[?2004h> echo linea $i
+[?2004l[?2004h> done
+[?2004l]6973;evlog;S;5]133;Clinea 1
+linea 2
+]6973;evlog;E;5;0]133;D;0]133;A[?2004h[2;31m[REC][0m @h:w$ evpause
+[?2004l]6973;evlog;S;6]133;C[evlog] pausa: los comandos no se indexan (script sigue grabando el raw local; ver evstatus)
+]133;A[?2004h[2;33m[PAUSE][0m @h:w$ echo secreto
+[?2004lsecreto
+]133;A[?2004h[2;33m[PAUSE][0m @h:w$ evresume
+[?2004l[evlog] grabación reanudada
+]133;A[?2004h[2;31m[REC][0m @h:w$ printf 'abc\rXY\n'
+[?2004l]6973;evlog;S;6]133;CabcXY
+]6973;evlog;E;6;0]133;D;0]133;A[?2004h[2;31m[REC][0m @h:w$ (exit 7)
+[?2004l]6973;evlog;S;7]133;C]6973;evlog;E;7;7]133;D;7]133;A[?2004h[2;31m[REC][0m @h:w$ (exit 7)
+[?2004l]6973;evlog;S;8]133;C]6973;evlog;E;8;7]133;D;7]133;A[?2004h[2;31m[REC][0m @h:w$  echo con espacio delante
+[?2004l]6973;evlog;S;9]133;Ccon espacio delante
+]6973;evlog;E;9;0]133;D;0]133;A[?2004h[2;31m[REC][0m @h:w$ cd /tmp
+[?2004l]6973;evlog;S;10]133;C]6973;evlog;E;10;0]133;D;0]133;A[?2004h[2;31m[REC][0m @h:w$ printf 'a\tb\n'; echo marcame; evmark dentro de linea
+[?2004l]6973;evlog;S;11]133;Ca	b
+marcame
+[evlog] marcado comando #11
+]6973;evlog;E;11;0]133;D;0]133;A[?2004h[2;31m[REC][0m @h:w$ evstatus
+[?2004l]6973;evlog;S;12]133;CSession : bash-workstation-20261129T020748-17913
+Dir     : /mnt/c/Users/analyst/lab/b1/root/sessions/2026-11-29/bash-workstation-20261129T020748-17913
+Project : default
+Commands: 11
+Paused  : no
+Global  : no
+TTY     : /dev/pts/4
+Daemon  : stopped
+]133;A[?2004h[2;31m[REC][0m @h:w$ 
+[?2004l]133;A[?2004h[2;31m[REC][0m @h:w$ exit
+[?2004l]6973;evlog;S;12]133;Cexit
+
+Script done on 2026-11-29 02:08:07-05:00 [COMMAND_EXIT_CODE="0"]

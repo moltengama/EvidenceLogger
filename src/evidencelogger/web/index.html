@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="referrer" content="no-referrer">
+<title>EvidenceLogger</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23111'/%3E%3Cpath d='M3 4l4 4-4 4' stroke='%2334d399' stroke-width='2' fill='none'/%3E%3Cpath d='M8 12h5' stroke='%2334d399' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand" title="EvidenceLogger">
+    <span class="brand-mark">&gt;_</span><span class="brand-name">EvidenceLogger</span>
+  </div>
+
+  <div class="group project-group">
+    <label class="sr-only" for="projectSelect">Proyecto</label>
+    <select id="projectSelect" title="Proyecto visualizado"></select>
+    <button id="newProjectBtn" class="btn icon" type="button" title="Crear proyecto">+</button>
+    <button id="activateBtn" class="btn" type="button" title="Hacer este proyecto el activo para las ventanas nuevas">Activar</button>
+  </div>
+
+  <div class="group status-group" id="statusBox" aria-live="polite">
+    <span class="chip" id="stActive" title="Proyecto activo (las ventanas nuevas graban aquí)">activo: —</span>
+    <span class="chip hidden" id="stPaused" title="La grabación está en pausa">EN PAUSA</span>
+    <span class="chip" id="stLive" title="Ventanas grabando ahora">0 en vivo</span>
+    <span class="chip conn" id="connState" data-state="connecting" title="Conexión de eventos en vivo">
+      <span class="dot"></span><span class="conn-label">conectando…</span>
+    </span>
+  </div>
+
+  <div class="group search-group">
+    <label class="sr-only" for="searchInput">Buscar</label>
+    <input id="searchInput" type="search" placeholder="Buscar en comandos y salidas  ( / )" autocomplete="off" spellcheck="false">
+  </div>
+
+  <div class="group filter-group">
+    <label class="check" title="Mostrar solo comandos marcados como evidencia"><input type="checkbox" id="fEvidence"> ★ solo evidencias</label>
+    <label class="check" title="Mostrar solo comandos con código de salida distinto de 0"><input type="checkbox" id="fFailed"> exit≠0</label>
+    <label class="sr-only" for="fFinding">Hallazgo</label>
+    <select id="fFinding" title="Filtrar por hallazgo">
+      <option value="">Todos los hallazgos</option>
+    </select>
+  </div>
+
+  <nav class="group tabs" role="tablist">
+    <button class="tab active" role="tab" data-view="commands" aria-selected="true" type="button">Comandos</button>
+    <button class="tab" role="tab" data-view="findings" aria-selected="false" type="button">Hallazgos <span class="count" id="findingsCount">0</span></button>
+    <button id="exportProjectBtn" class="btn primary" type="button" title="Exportar evidencias de todo el proyecto">Exportar proyecto</button>
+  </nav>
+</header>
+
+<main id="commandsView" class="layout">
+  <aside class="pane sessions-pane" aria-label="Sesiones">
+    <div class="pane-head">
+      <h2>Sesiones</h2>
+      <span class="muted small" id="sessionsMeta"></span>
+    </div>
+    <ul id="sessionList" class="session-list" role="listbox" aria-label="Sesiones del proyecto"></ul>
+  </aside>
+
+  <section class="pane commands-pane" aria-label="Comandos">
+    <div class="pane-head">
+      <h2 id="commandsTitle">Línea de tiempo</h2>
+      <span class="muted small" id="commandsMeta"></span>
+    </div>
+    <div class="cmd-header" aria-hidden="true">
+      <span>hora</span><span>dur.</span><span>exit</span><span>cwd</span><span>comando</span>
+    </div>
+    <ol id="commandList" class="command-list" role="listbox" aria-label="Comandos"></ol>
+    <div class="list-foot">
+      <button id="loadMoreBtn" class="btn" type="button" hidden>Cargar más</button>
+      <span id="listStatus" class="muted small"></span>
+    </div>
+  </section>
+
+  <section class="pane detail-pane" id="detailPane" aria-label="Detalle del comando">
+    <div class="empty" id="detailEmpty">
+      <p>Selecciona un comando para ver su salida y metadatos.</p>
+      <p class="muted small">Atajos: <kbd>/</kbd> buscar · <kbd>j</kbd>/<kbd>k</kbd> navegar · <kbd>e</kbd> evidencia</p>
+    </div>
+    <div id="detail" hidden>
+      <div class="detail-actions">
+        <button id="dEvidenceBtn" class="btn evid" type="button" aria-pressed="false" title="Alternar evidencia (e)">☆ Marcar evidencia</button>
+        <label class="sr-only" for="dFinding">Hallazgo</label>
+        <select id="dFinding" title="Asociar a hallazgo"></select>
+        <button id="dNewFindingBtn" class="btn" type="button" title="Crear hallazgo y asociarlo">+ Hallazgo</button>
+        <button id="dCopyMdBtn" class="btn" type="button" title="Copiar como Markdown">Copiar Markdown</button>
+        <button id="dCloseBtn" class="btn icon close-detail" type="button" title="Cerrar detalle">×</button>
+      </div>
+      <pre class="full-cmd" id="dCmd"></pre>
+      <dl class="meta" id="dMeta"></dl>
+      <div class="output-head">
+        <h3>Salida</h3>
+        <span class="muted small" id="dOutInfo"></span>
+        <label class="check small" title="Ajustar líneas largas"><input type="checkbox" id="dWrap"> ajustar</label>
+        <button id="dCopyOutBtn" class="btn small" type="button">Copiar salida</button>
+      </div>
+      <pre class="terminal" id="dOutput" tabindex="0"></pre>
+      <div class="note-box">
+        <label for="dNote"><h3>Nota</h3></label>
+        <textarea id="dNote" rows="3" placeholder="Nota para el informe (Ctrl+Enter guarda)"></textarea>
+        <div class="row">
+          <button id="dSaveNoteBtn" class="btn" type="button">Guardar nota</button>
+          <span class="muted small" id="dNoteState"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main id="findingsView" class="findings-view" hidden>
+  <div class="pane-head">
+    <h2>Hallazgos del proyecto</h2>
+    <button id="fvNewBtn" class="btn" type="button">+ Nuevo hallazgo</button>
+  </div>
+  <div id="findingsList" class="findings-list"></div>
+</main>
+
+<div id="exportResult" class="export-result" hidden>
+  <div class="export-head">
+    <strong>Exportación lista</strong>
+    <button class="btn icon" type="button" id="exportClose" title="Cerrar">×</button>
+  </div>
+  <ul id="exportLinks"></ul>
+</div>
+
+<dialog id="projectDialog">
+  <form method="dialog" id="projectForm">
+    <h3>Nuevo proyecto</h3>
+    <label>Nombre <input name="name" required maxlength="80" pattern="[A-Za-z0-9._\- ]+" placeholder="cliente-x"></label>
+    <label>Descripción <input name="description" maxlength="300"></label>
+    <label class="check"><input type="checkbox" name="activate" checked> Activarlo ahora</label>
+    <div class="row end">
+      <button class="btn" value="cancel" type="button" data-close>Cancelar</button>
+      <button class="btn primary" value="ok">Crear</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="findingDialog">
+  <form method="dialog" id="findingForm">
+    <h3>Nuevo hallazgo</h3>
+    <label>Título <input name="title" required maxlength="200" placeholder="SQLi en /login"></label>
+    <label>Severidad
+      <select name="severity">
+        <option value="critical">Crítica</option>
+        <option value="high">Alta</option>
+        <option value="medium" selected>Media</option>
+        <option value="low">Baja</option>
+        <option value="info">Info</option>
+      </select>
+    </label>
+    <label>Descripción <textarea name="description" rows="3"></textarea></label>
+    <div class="row end">
+      <button class="btn" value="cancel" type="button" data-close>Cancelar</button>
+      <button class="btn primary" value="ok">Crear</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toasts" class="toasts" aria-live="assertive"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

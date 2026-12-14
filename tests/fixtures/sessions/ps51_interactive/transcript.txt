@@ -1,0 +1,179 @@
+﻿**********************
+Inicio de la transcripción de Windows PowerShell
+Hora de inicio: 20261129022348
+Nombre de usuario: WORKSTATION\analyst
+Usuario RunAs: WORKSTATION\analyst
+Nombre de la configuración: 
+Máquina: WORKSTATION (Microsoft Windows NT 10.0.26300.0)
+Aplicación host: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -NoExit
+Id. de proceso: 40800
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+[REC] PS C:\Users\analyst\lab>
+**********************
+Hora de inicio del comando: 20261129022350
+**********************
+PS>Get-Date -Format o
+2026-11-29T02:23:50.9925146-05:00
+[REC] PS C:\Users\analyst\lab>
+**********************
+Hora de inicio del comando: 20261129022353
+**********************
+PS>whoami
+analyst
+[REC] PS C:\Users\analyst\lab>
+**********************
+Hora de inicio del comando: 20261129022355
+**********************
+PS>ipconfig | Select-Object -First 4
+
+Configuración IP de Windows
+
+
+[REC] PS C:\Users\analyst\lab>
+[REC] PS C:\Users\analyst\lab>
+**********************
+Hora de inicio del comando: 20261129022400
+**********************
+PS>ping -n 1 127.0.0.1
+Respuesta desde 127.0.0.1: bytes=32 tiempo<1m TTL=128
+
+Estadísticas de ping para 127.0.0.1:
+    Paquetes: enviados = 1, recibidos = 1, perdidos = 0
+    (0% perdidos),
+Tiempos aproximados de ida y vuelta en milisegundos:
+    Mínimo = 0ms, Máximo = 0ms, Media = 0ms
+[REC] PS C:\Users\analyst\lab>
+**********************
+Hora de inicio del comando: 20261129022402
+**********************
+PS>cmd /c echo hola-cmd
+
+[REC] PS C:\Users\analyst\lab>
+**********************
+Hora de inicio del comando: 20261129022405
+**********************
+PS>evrun cmd /c echo hola-evrun
+hola-evrun
+[REC] PS C:\Users\analyst\lab>
+**********************
+Hora de inicio del comando: 20261129022408
+**********************
+PS>Get-Item C:\noexiste
+Get-Item : No se encuentra la ruta de acceso 'C:\noexiste' porque no existe.
+En línea: 1 Carácter: 1
++ Get-Item C:\noexiste
++ ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\noexiste:String) [Get-Item], ItemNotFoundException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetItemCommand
+Get-Item : No se encuentra la ruta de acceso 'C:\noexiste' porque no existe.
+En línea: 1 Carácter: 1
++ Get-Item C:\noexiste
++ ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\noexiste:String) [Get-Item], ItemNotFoundException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetItemCommand
+
+[REC] PS C:\Users\analyst\lab>
+**********************
+Hora de inicio del comando: 20261129022410
+**********************
+PS>cmd /c exit 3
+
+[REC] PS C:\Users\analyst\lab>
+**********************
+Hora de inicio del comando: 20261129022413
+**********************
+PS>Write-Output "linea1"; Write-Output "linea2"
+linea1
+linea2
+[REC] PS C:\Users\analyst\lab>
+**********************
+Hora de inicio del comando: 20261129022417
+**********************
+PS>evmark prueba de marca -Finding "Hallazgo X"
+[evlog] marcado comando #9
+[REC] PS C:\Users\analyst\lab>
+**********************
+Hora de inicio del comando: 20261129022419
+**********************
+PS>evpause
+**********************
+Fin de la transcripción de Windows PowerShell
+Hora de finalización: 20261129022419
+**********************
+**********************
+Inicio de la transcripción de Windows PowerShell
+Hora de inicio: 20261129022424
+Nombre de usuario: WORKSTATION\analyst
+Usuario RunAs: WORKSTATION\analyst
+Nombre de la configuración: 
+Máquina: WORKSTATION (Microsoft Windows NT 10.0.26300.0)
+Aplicación host: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -NoExit
+Id. de proceso: 40800
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+[evlog] grabacion reanudada
+[REC] PS C:\Users\analyst\lab>
+**********************
+Hora de inicio del comando: 20261129022426
+**********************
+PS>evproject cliente-x
+[evlog] proyecto: cliente-x
+[REC] PS C:\Users\analyst\lab>
+**********************
+Hora de inicio del comando: 20261129022430
+**********************
+PS>Write-Host "acentos: canción ñ" -ForegroundColor Green
+acentos: canción ñ
+[REC] PS C:\Users\analyst\lab>
+**********************
+Hora de inicio del comando: 20261129022433
+**********************
+PS>nslookup localhost 127.0.0.1
+
+[REC] PS C:\Users\analyst\lab>
+**********************
+Hora de inicio del comando: 20261129022436
+**********************
+PS>(Measure-Command { prompt }).TotalMilliseconds
+1,3239
+[REC] PS C:\Users\analyst\lab>
+**********************
+Hora de inicio del comando: 20261129022438
+**********************
+PS>evstatus
+
+
+Session      : powershell-WORKSTATION-20261129T022348-40800
+Dir          : C:\Users\analyst\lab\psroot5\sessions\2026-11-29\powershell-WORKSTATION-20261129T022348-40800
+Project      : cliente-x
+Commands     : 12
+Paused       : False
+GlobalPaused : False
+Daemon       : stopped
+
+
+
+[REC] PS C:\Users\analyst\lab>
+**********************
+Hora de inicio del comando: 20261129022440
+**********************
+PS>exit
+**********************
+Fin de la transcripción de Windows PowerShell
+Hora de finalización: 20261129022440
+**********************

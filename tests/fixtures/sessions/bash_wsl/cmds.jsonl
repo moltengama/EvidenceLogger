@@ -1,0 +1,16 @@
+{"t":"cmd","seq":1,"cmd":"echo hola; ls /; false; printf '\\e[31mrojo\\e[0m\\n'","start":"2026-11-29T02:07:50.817-05:00","end":"2026-11-29T02:07:50.822-05:00","start_epoch":1795936070.817,"end_epoch":1795936070.822,"exit":0,"ok":true,"cwd":"/mnt/c/Users/analyst/lab/b1/home"}
+{"t":"cmd","seq":2,"cmd":"ls /noexiste","start":"2026-11-29T02:07:52.442-05:00","end":"2026-11-29T02:07:52.448-05:00","start_epoch":1795936072.442,"end_epoch":1795936072.448,"exit":2,"ok":false,"cwd":"/mnt/c/Users/analyst/lab/b1/home"}
+{"t":"mark","seq":2,"note":"prueba de marca","finding":"SQLi login","ts":"2026-11-29T02:07:53.260-05:00","ts_epoch":1795936073.260}
+{"t":"cmd","seq":3,"cmd":"echo \"comillas \\\"x\\\" y barra \\ fin\"","start":"2026-11-29T02:07:54.073-05:00","end":"2026-11-29T02:07:54.075-05:00","start_epoch":1795936074.073,"end_epoch":1795936074.075,"exit":0,"ok":true,"cwd":"/mnt/c/Users/analyst/lab/b1/home"}
+{"t":"cmd","seq":4,"cmd":"sleep 1.2","start":"2026-11-29T02:07:54.886-05:00","end":"2026-11-29T02:07:56.091-05:00","start_epoch":1795936074.886,"end_epoch":1795936076.091,"exit":0,"ok":true,"cwd":"/mnt/c/Users/analyst/lab/b1/home"}
+{"t":"cmd","seq":5,"cmd":"for i in 1 2; do echo linea $i; done","start":"2026-11-29T02:07:57.304-05:00","end":"2026-11-29T02:07:57.305-05:00","start_epoch":1795936077.304,"end_epoch":1795936077.305,"exit":0,"ok":true,"cwd":"/mnt/c/Users/analyst/lab/b1/home"}
+{"t":"pause","ts":"2026-11-29T02:07:58.115-05:00","ts_epoch":1795936078.115}
+{"t":"resume","ts":"2026-11-29T02:07:59.734-05:00","ts_epoch":1795936079.734}
+{"t":"cmd","seq":6,"cmd":"printf 'abc\\rXY\\n'","start":"2026-11-29T02:08:00.544-05:00","end":"2026-11-29T02:08:00.546-05:00","start_epoch":1795936080.544,"end_epoch":1795936080.546,"exit":0,"ok":true,"cwd":"/mnt/c/Users/analyst/lab/b1/home"}
+{"t":"cmd","seq":7,"cmd":"(exit 7)","start":"2026-11-29T02:08:01.356-05:00","end":"2026-11-29T02:08:01.359-05:00","start_epoch":1795936081.356,"end_epoch":1795936081.359,"exit":7,"ok":false,"cwd":"/mnt/c/Users/analyst/lab/b1/home"}
+{"t":"cmd","seq":8,"cmd":"(exit 7)","start":"2026-11-29T02:08:02.169-05:00","end":"2026-11-29T02:08:02.171-05:00","start_epoch":1795936082.169,"end_epoch":1795936082.171,"exit":7,"ok":false,"cwd":"/mnt/c/Users/analyst/lab/b1/home"}
+{"t":"cmd","seq":9,"cmd":"echo con espacio delante","start":"2026-11-29T02:08:02.977-05:00","end":"2026-11-29T02:08:02.979-05:00","start_epoch":1795936082.977,"end_epoch":1795936082.979,"exit":0,"ok":true,"cwd":"/mnt/c/Users/analyst/lab/b1/home"}
+{"t":"cmd","seq":10,"cmd":"cd /tmp","start":"2026-11-29T02:08:03.785-05:00","end":"2026-11-29T02:08:03.787-05:00","start_epoch":1795936083.785,"end_epoch":1795936083.787,"exit":0,"ok":true,"cwd":"/mnt/c/Users/analyst/lab/b1/home"}
+{"t":"mark","seq":11,"note":"dentro de linea","finding":null,"ts":"2026-11-29T02:08:04.598-05:00","ts_epoch":1795936084.598}
+{"t":"cmd","seq":11,"cmd":"printf 'a\\tb\\n'; echo marcame; evmark dentro de linea","start":"2026-11-29T02:08:04.597-05:00","end":"2026-11-29T02:08:04.601-05:00","start_epoch":1795936084.597,"end_epoch":1795936084.601,"exit":0,"ok":true,"cwd":"/tmp"}
+{"t":"exit","ts":"2026-11-29T02:08:07.031-05:00","ts_epoch":1795936087.031}

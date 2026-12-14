@@ -1,0 +1,87 @@
+﻿**********************
+Inicio de la transcripción de Windows PowerShell
+Hora de inicio: 20261129021752
+Nombre de usuario: WORKSTATION\analyst
+Usuario RunAs: WORKSTATION\analyst
+Nombre de la configuración: 
+Máquina: WORKSTATION (Microsoft Windows NT 10.0.26300.0)
+Aplicación host: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -NoExit
+Id. de proceso: 42884
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+[REC] PS C:\Users\analyst\lab>
+**********************
+Hora de inicio del comando: 20261129021754
+**********************
+PS>evrun whoami
+analyst
+[REC] PS C:\Users\analyst\lab>
+**********************
+Hora de inicio del comando: 20261129021756
+**********************
+PS>evrun hostname
+workstation
+[REC] PS C:\Users\analyst\lab>
+**********************
+Hora de inicio del comando: 20261129021758
+**********************
+PS>evrun ping -n 1 127.0.0.1
+
+Haciendo ping a 127.0.0.1 con 32 bytes de datos:
+Respuesta desde 127.0.0.1: bytes=32 tiempo<1m TTL=128
+
+Estadísticas de ping para 127.0.0.1:
+    Paquetes: enviados = 1, recibidos = 1, perdidos = 0
+    (0% perdidos),
+Tiempos aproximados de ida y vuelta en milisegundos:
+    Mínimo = 0ms, Máximo = 0ms, Media = 0ms
+[REC] PS C:\Users\analyst\lab>
+**********************
+Hora de inicio del comando: 20261129021801
+**********************
+PS>evrun nslookup localhost 127.0.0.1
+*** UnKnown no encuentra localhost: No response from server
+
+Servidor:  UnKnown
+Address:  127.0.0.1
+
+[REC] PS C:\Users\analyst\lab>
+**********************
+Hora de inicio del comando: 20261129021803
+**********************
+PS>evrun whoami
+analyst
+[REC] PS C:\Users\analyst\lab>
+**********************
+Hora de inicio del comando: 20261129021805
+**********************
+PS>cmd /c exit 4
+
+[REC] PS C:\Users\analyst\lab>
+**********************
+Hora de inicio del comando: 20261129021808
+**********************
+PS>Get-Date -Format yyyy
+2026
+[REC] PS C:\Users\analyst\lab>
+**********************
+Hora de inicio del comando: 20261129021811
+**********************
+PS>whoami | Select-Object -First 1
+analyst
+[REC] PS C:\Users\analyst\lab>
+**********************
+Hora de inicio del comando: 20261129021813
+**********************
+PS>exit
+**********************
+Fin de la transcripción de Windows PowerShell
+Hora de finalización: 20261129021813
+**********************
