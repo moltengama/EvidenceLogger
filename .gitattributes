@@ -1,0 +1,9 @@
+* text=auto
+# bash/zsh deben tener LF o no funcionan
+*.bash text eol=lf
+*.zsh  text eol=lf
+*.sh   text eol=lf
+# evlog.ps1 es ASCII con BOM y CRLF (Windows PowerShell 5.1): byte a byte
+*.ps1 -text
+# Fixtures reales: no tocar ni un byte
+tests/fixtures/** -text
